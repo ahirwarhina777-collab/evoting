@@ -1,10 +1,219 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cast Vote | E-VoteSystem</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="navbar"><a class="brand" href="index.html">E-Vote<span>System</span></a><nav><a href="dashboard.html">Dashboard</a><a href="results.html">Results</a></nav></header>
-<main class="page"><p class="eyebrow">DEMO ELECTION</p><h1>Choose your candidate</h1><p class="muted">Select one option and submit your demo vote.</p>
-<form id="voteForm" class="candidate-grid">
-<label class="candidate"><input type="radio" name="candidate" value="Aarav Sharma" required><div><div class="avatar">AS</div><h2>Aarav Sharma</h2><p class="muted">Candidate A</p></div></label>
-<label class="candidate"><input type="radio" name="candidate" value="Meera Patel"><div><div class="avatar">MP</div><h2>Meera Patel</h2><p class="muted">Candidate B</p></div></label>
-<label class="candidate"><input type="radio" name="candidate" value="Kabir Verma"><div><div class="avatar">KV</div><h2>Kabir Verma</h2><p class="muted">Candidate C</p></div></label>
-<button class="button full" type="submit">Submit demo vote </button><p id="message" class="message"></p></form></main>
-<script src="app.js?v=3"></script></body></html>
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Leadership &amp; Valedictorian Voting | Madhav Institute of Technology and Science Gwalior</title>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <div class="college-header-banner">
+    <img src="mits-header.png?v=2" alt="Madhav Institute of Technology & Science, Gwalior (M.P.), India" class="college-header-img">
+  </div>
+  <header class="navbar">
+    <a class="brand" href="index.html">E-Vote<span>System</span> <span class="badge" style="margin-left:8px; font-size:10px; background:#e0e7ff; color:#315efb;">MITS GWALIOR</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="candidates.html">Candidates</a>
+      <a href="profile.html">Profiles</a>
+      <a href="nomination.html">Nomination</a>
+      <a href="voting.html" class="nav-button">Vote</a>
+      <a href="results.html">Results</a>
+      <a href="dashboard.html">Dashboard</a>
+      <span id="navAuthSlot"><a href="login.html" class="nav-button">Login</a></span>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="valedictorian-sheet">
+      <p class="eyebrow" style="margin:0 0 6px;">MADHAV INSTITUTE OF TECHNOLOGY AND SCIENCE GWALIOR</p>
+      <h1 class="val-title">Student Leadership &amp; Valedictorian Voting Form</h1>
+      <p class="val-subtitle">Cast your official ballot for student representatives, leadership council, and graduating valedictorian at Madhav Institute of Technology and Science Gwalior.</p>
+
+      <form id="voteForm">
+        <!-- Your Full Name -->
+        <label>Your Full Name</label>
+        <div class="row-2">
+          <div>
+            <input id="valFirstName" type="text" placeholder="First Name" required>
+            <span class="field-hint">First Name</span>
+          </div>
+          <div>
+            <input id="valLastName" type="text" placeholder="Last Name" required>
+            <span class="field-hint">Last Name</span>
+          </div>
+        </div>
+
+        <!-- Your University Email Address -->
+        <label>Your Institute Email Address</label>
+        <input id="valEmail" type="email" placeholder="student@mitsgwalior.in" required>
+        <span class="field-hint">example@mitsgwalior.in</span>
+
+        <!-- Your Affiliation -->
+        <label style="margin-top:24px;">Your Affiliation</label>
+        <div class="radio-options-list">
+          <label class="radio-option">
+            <input type="radio" name="affiliation" value="Undergraduate Student" required checked>
+            <span>Undergraduate Student</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="affiliation" value="Graduate Student">
+            <span>Graduate Student</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="affiliation" value="Faculty Member">
+            <span>Faculty Member</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="affiliation" value="Staff">
+            <span>Staff</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="affiliation" value="Other">
+            <span>Other</span>
+          </label>
+        </div>
+
+        <!-- Candidate Information Subheading -->
+        <div style="border-top:1px solid #edf0f5; padding-top:20px; margin-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <p style="font-weight:700; color:#334155; font-size:14px; margin:0;">
+            Candidate Information: Review the list of valedictorian candidates below.
+          </p>
+          <a href="candidates.html" style="font-size:13px; color:#315efb; font-weight:600; text-decoration:none;">View Candidate Roster &rarr;</a>
+        </div>
+
+        <!-- Select Your Valedictorian Choice -->
+        <label style="margin-top:16px;">Select Your Valedictorian Choice</label>
+        <div class="radio-options-list">
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Alexandra Smith" required>
+            <span>Alexandra Smith <small style="color:#64748b;">(School of Engineering)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Brian Lee">
+            <span>Brian Lee <small style="color:#64748b;">(School of Science)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Carla Martinez">
+            <span>Carla Martinez <small style="color:#64748b;">(School of Humanities)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="David Kim">
+            <span>David Kim <small style="color:#64748b;">(School of Business)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="C. J. Miller">
+            <span>C. J. Miller <small style="color:#64748b;">(Governing Board - MITS Gwalior)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Haris Khan">
+            <span>Haris Khan <small style="color:#64748b;">(Student Council - Final Year)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Maddison McKenzie">
+            <span>Maddison McKenzie <small style="color:#64748b;">(Student Council - 3rd Year)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Hinekura Pauro">
+            <span>Hinekura Pauro <small style="color:#64748b;">(Student Representative - 2nd Year)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Harsh Shukla">
+            <span>Harsh Shukla <small style="color:#64748b;">(President - MITS Gwalior)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Aarav Sharma">
+            <span>Aarav Sharma <small style="color:#64748b;">(Campus Representative - CSE)</small></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="candidate" value="Other" id="valOtherRadio">
+            <span>Other (please specify)</span>
+          </label>
+          <div id="valOtherInputWrap" style="display:none; padding-left:28px;">
+            <input id="valOtherName" type="text" placeholder="Enter candidate's full name">
+          </div>
+        </div>
+
+        <!-- Rating Scale 1: Leadership -->
+        <div class="scale-wrapper">
+          <label>On a scale of 1 to 5, rate the leadership qualities of your chosen candidate.</label>
+          <div class="scale-row">
+            <label class="scale-btn"><input type="radio" name="ratingLeadership" value="1" required><span class="scale-circle">1</span><span class="scale-label">Poor</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingLeadership" value="2"><span class="scale-circle">2</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingLeadership" value="3"><span class="scale-circle">3</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingLeadership" value="4"><span class="scale-circle">4</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingLeadership" value="5" checked><span class="scale-circle">5</span><span class="scale-label">Excellent</span></label>
+          </div>
+        </div>
+
+        <!-- Rating Scale 2: Academic Achievements -->
+        <div class="scale-wrapper">
+          <label>On a scale of 1 to 5, rate the academic achievements of your chosen candidate.</label>
+          <div class="scale-row">
+            <label class="scale-btn"><input type="radio" name="ratingAcademic" value="1" required><span class="scale-circle">1</span><span class="scale-label">Poor</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingAcademic" value="2"><span class="scale-circle">2</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingAcademic" value="3"><span class="scale-circle">3</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingAcademic" value="4"><span class="scale-circle">4</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingAcademic" value="5" checked><span class="scale-circle">5</span><span class="scale-label">Excellent</span></label>
+          </div>
+        </div>
+
+        <!-- Rating Scale 3: Community Involvement -->
+        <div class="scale-wrapper">
+          <label>On a scale of 1 to 5, rate the community involvement of your chosen candidate.</label>
+          <div class="scale-row">
+            <label class="scale-btn"><input type="radio" name="ratingCommunity" value="1" required><span class="scale-circle">1</span><span class="scale-label">Poor</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingCommunity" value="2"><span class="scale-circle">2</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingCommunity" value="3"><span class="scale-circle">3</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingCommunity" value="4"><span class="scale-circle">4</span></label>
+            <label class="scale-btn"><input type="radio" name="ratingCommunity" value="5" checked><span class="scale-circle">5</span><span class="scale-label">Excellent</span></label>
+          </div>
+        </div>
+
+        <!-- Optional Feedback from Image 2 -->
+        <label>Optional Feedback: Please share any comments or reasons for your choice (optional)</label>
+        <textarea id="valFeedback" placeholder="Please share any comments or reasons for your choice (optional)" rows="4"></textarea>
+
+        <!-- Confirmation Checkbox from Image 2 -->
+        <div style="margin-top:24px;">
+          <label style="display:flex; align-items:flex-start; gap:10px; font-weight:500; font-size:14px; cursor:pointer;">
+            <input id="valConfirmCheck" type="checkbox" style="width:18px; height:18px; margin-top:2px;" required>
+            <span>I confirm that I am submitting only one vote and that my selection is honest and unbiased. <span style="color:#b42318;">*</span></span>
+          </label>
+        </div>
+
+        <!-- Captcha Verification from Image 2 -->
+        <div style="margin-top:20px;">
+          <label style="font-size:14px; margin-bottom:8px;">Please complete the captcha to verify you are not a robot. <span style="color:#b42318;">*</span></label>
+          <div class="human-verify-card" style="max-width:320px;">
+            <label class="human-verify-label">
+              <input id="valCaptchaCheck" type="checkbox" required>
+              <span>I am human</span>
+            </label>
+            <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#64748b;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="#0ea5e9" stroke-width="2"/>
+                <path d="M12 6V12L16 14" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Security<br>Verified</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button matching Image 2 -->
+        <div style="text-align:center; margin-top:28px;">
+          <button type="submit" class="btn-green-submit" style="width:100%; max-width:260px;">Submit Vote</button>
+          <p id="message" class="message" style="margin-top:14px; text-align:center;"></p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Official Ballot
+  </footer>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
+

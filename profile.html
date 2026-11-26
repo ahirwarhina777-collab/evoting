@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Profile | Madhav Institute of Technology and Science Gwalior</title>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <div class="college-header-banner">
+    <img src="mits-header.png?v=2" alt="Madhav Institute of Technology & Science, Gwalior (M.P.), India" class="college-header-img">
+  </div>
+  <header class="navbar">
+    <a class="brand" href="index.html">E-Vote<span>System</span> <span class="badge" style="margin-left:8px; font-size:10px; background:#e0e7ff; color:#315efb;">MITS GWALIOR</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="candidates.html">Candidates</a>
+      <a href="profile.html" class="nav-button">Profiles</a>
+      <a href="nomination.html">Nomination</a>
+      <a href="voting.html">Vote</a>
+      <a href="results.html">Results</a>
+      <a href="dashboard.html">Dashboard</a>
+      <span id="navAuthSlot"><a href="login.html" class="nav-button">Login</a></span>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- Switcher Bar for selecting different candidate profiles -->
+    <div class="profile-switcher">
+      <span style="font-size:14px; font-weight:600; color:#475569;">Select Candidate Profile:</span>
+      <select id="profileSelect" style="max-width:340px; padding:8px 12px; font-size:14px;" onchange="switchProfile(this.value)">
+        <option value="C. J. Miller" selected>C. J. Miller (MITS Gwalior Governing Board)</option>
+        <option value="Haris Khan">Haris Khan (Student Council - Final Year)</option>
+        <option value="Maddison McKenzie">Maddison McKenzie (Student Council - 3rd Year)</option>
+        <option value="Hinekura Pauro">Hinekura Pauro (Student Representative - 2nd Year)</option>
+        <option value="Alexandra Smith">Alexandra Smith (Valedictorian Nominee)</option>
+        <option value="Brian Lee">Brian Lee (Valedictorian Nominee)</option>
+        <option value="Carla Martinez">Carla Martinez (Valedictorian Nominee)</option>
+        <option value="David Kim">David Kim (Valedictorian Nominee)</option>
+        <option value="Harsh Shukla">Harsh Shukla (President - MITS Gwalior)</option>
+        <option value="Harsh Lamba">Harsh Lamba (General Secretary - MITS Gwalior)</option>
+        <option value="Aman Manish Garg">Aman Manish Garg (Batch Representative - MITS Gwalior)</option>
+        <option value="Aarav Sharma">Aarav Sharma (Campus Representative - CSE)</option>
+        <option value="Meera Patel">Meera Patel (Campus Representative - IT)</option>
+        <option value="Kabir Verma">Kabir Verma (Campus Representative - ECE)</option>
+      </select>
+    </div>
+
+    <!-- Standalone Profile Document matching reference image -->
+    <div class="profile-sheet">
+      <h1 id="officeHeader" class="profile-header-red">
+        Candidates running for the Graduate Student Seat on the<br>Governing Board
+      </h1>
+
+      <div id="profilePhotoWrap" class="profile-photo-container">
+        <!-- Student Portrait matching reference image -->
+        <svg width="100%" height="100%" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="210" fill="#141414"/>
+          <!-- Shoulders & Turtleneck -->
+          <path d="M15 210C15 175 40 160 90 160C140 160 165 175 165 210H15Z" fill="#58241D"/>
+          <rect x="70" y="145" width="40" height="25" rx="6" fill="#421A15"/>
+          <rect x="74" y="140" width="32" height="15" rx="5" fill="#58241D"/>
+          <!-- Neck -->
+          <rect x="72" y="115" width="36" height="32" fill="#E8B298"/>
+          <!-- Head -->
+          <ellipse cx="90" cy="95" rx="36" ry="42" fill="#F3C3AB"/>
+          <!-- Eyes -->
+          <ellipse cx="76" cy="92" rx="4.5" ry="3.5" fill="#2D231F"/>
+          <ellipse cx="104" cy="92" rx="4.5" ry="3.5" fill="#2D231F"/>
+          <circle cx="78" cy="91" r="1.5" fill="#FFFFFF"/>
+          <circle cx="106" cy="91" r="1.5" fill="#FFFFFF"/>
+          <!-- Eyebrows -->
+          <path d="M68 85C74 82 82 84 84 86" stroke="#2D231F" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M96 86C98 84 106 82 112 85" stroke="#2D231F" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Nose -->
+          <path d="M90 92L88 105H94" stroke="#DCA086" stroke-width="2" stroke-linecap="round"/>
+          <!-- Mustache & Mouth -->
+          <path d="M80 112C85 110 88 111 90 113C92 111 95 110 100 112" stroke="#3D2B23" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M83 118C87 121 93 121 97 118" stroke="#B8735C" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse cx="53" cy="96" rx="6" ry="10" fill="#E8B298"/>
+          <ellipse cx="127" cy="96" rx="6" ry="10" fill="#E8B298"/>
+          <!-- Dark Curly Hair -->
+          <path d="M50 82C48 60 62 40 90 40C118 40 132 60 130 82C134 85 136 94 133 100C130 102 126 95 125 90C125 80 128 65 120 54C112 44 98 48 90 48C82 48 68 44 60 54C52 65 55 80 55 90C54 95 50 102 47 100C44 94 46 85 50 82Z" fill="#1C1412"/>
+          <circle cx="68" cy="52" r="10" fill="#1C1412"/>
+          <circle cx="82" cy="46" r="12" fill="#1C1412"/>
+          <circle cx="98" cy="46" r="12" fill="#1C1412"/>
+          <circle cx="112" cy="52" r="10" fill="#1C1412"/>
+          <circle cx="76" cy="62" r="8" fill="#1C1412"/>
+          <circle cx="104" cy="62" r="8" fill="#1C1412"/>
+        </svg>
+      </div>
+
+      <h2 id="candidateHeaderName" class="profile-name-header">
+        C. J. Miller (Madhav Institute of Technology and Science Gwalior)
+      </h2>
+
+      <div id="profileStatements">
+        <p class="profile-paragraphs">
+          As a former undergraduate competitor I have personally experienced the joy of coming to PKD and competing in an environment that was so welcoming to students from all over the country across any school size. That experience wouldn't have been possible without the graduate and undergraduate reps of the past. To advocate for student needs as a graduate student rep would not only enable me to focus on bettering our organization and community in my time as rep, but would also teach me how to better my own program as I aspire to.
+        </p>
+
+        <p class="profile-paragraphs">
+          I can't and don't pretend that I have all of the answers to help students in this community. However, one of the most important lessons I learned is that one of the quickest ways to achieve meaningful change is to have an open supportive ear in a place where it matters most. That, I can pledge, is what I will be for all students of PKD teams. Whether it is an interest in seeing an event be present at the next competition or conference year, greater support during the tournaments for judges and competitors, support in our academic journeys from PKD and the many ways we can improve PKD beyond, any idea that comes to me from the student body will be met with respect and genuine curiosity into finding equitable and lasting solutions.
+        </p>
+
+        <p class="profile-paragraphs">
+          This community meant so much to me as a former competitor and means so much to me now as I transition into a coaching role. My giving back to this community for everything it has given me will take a lifetime, but I would be honored to have the journey start here!
+        </p>
+      </div>
+
+      <div style="text-align:center; margin-top:36px; padding-top:24px; border-top:1px solid #edf0f5; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a id="voteDirectBtn" href="voting.html" class="button" style="padding:14px 28px; background:#10b981;">Vote for this Candidate</a>
+        <a href="candidates.html" class="button secondary" style="padding:14px 24px;">View All Candidates</a>
+        <a href="results.html" class="button secondary" style="padding:14px 24px;">Live Results</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Governing Board &bull; Official Registry
+  </footer>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
+

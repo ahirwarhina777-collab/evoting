@@ -1,5 +1,83 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Results | E-VoteSystem</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="navbar"><a class="brand" href="index.html">E-Vote<span>System</span></a><nav><a href="dashboard.html">Dashboard</a><a href="voting.html">Vote</a></nav></header>
-<main class="page"><p class="eyebrow">LIVE DEMO TALLY </p><h1>Election results</h1><p class="muted">Illustrative results from this local project demo.</p><div id="results" class="panel">Loading results…</div></main>
-<script src="app.js?v=3"></script></body></html>
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Statements &amp; Result Dashboard | Madhav Institute of Technology and Science Gwalior</title>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <div class="college-header-banner">
+    <img src="mits-header.png?v=2" alt="Madhav Institute of Technology & Science, Gwalior (M.P.), India" class="college-header-img">
+  </div>
+  <header class="navbar">
+    <a class="brand" href="index.html">E-Vote<span>System</span> <span class="badge" style="margin-left:8px; font-size:10px; background:#e0e7ff; color:#315efb;">MITS GWALIOR</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="candidates.html">Candidates</a>
+      <a href="profile.html">Profiles</a>
+      <a href="nomination.html">Nomination</a>
+      <a href="voting.html">Vote</a>
+      <a href="results.html" class="nav-button">Results</a>
+      <a href="dashboard.html">Dashboard</a>
+      <span id="navAuthSlot"><a href="login.html" class="nav-button">Login</a></span>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="statement-sheet">
+      <!-- Crest Header matching reference image -->
+      <div class="crest-header">
+        <svg class="crest-img" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#FFFDF8" stroke="#333" stroke-width="2"/>
+          <circle cx="50" cy="50" r="41" stroke="#333" stroke-width="1" stroke-dasharray="3 2"/>
+          <polygon points="50,18 53,28 63,28 55,34 58,44 50,38 42,44 45,34 37,28 47,28" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+          <path d="M30 52 C38 48 46 50 50 54 C54 50 62 48 70 52 L70 74 C62 70 54 72 50 76 C46 72 38 70 30 74 Z" fill="#FFF" stroke="#222" stroke-width="1.8"/>
+          <line x1="50" y1="54" x2="50" y2="76" stroke="#222" stroke-width="1.8"/>
+          <line x1="34" y1="58" x2="46" y2="58" stroke="#666" stroke-width="1.2"/>
+          <line x1="34" y1="63" x2="46" y2="63" stroke="#666" stroke-width="1.2"/>
+          <line x1="34" y1="68" x2="46" y2="68" stroke="#666" stroke-width="1.2"/>
+          <line x1="54" y1="58" x2="66" y2="58" stroke="#666" stroke-width="1.2"/>
+          <line x1="54" y1="63" x2="66" y2="63" stroke="#666" stroke-width="1.2"/>
+          <line x1="54" y1="68" x2="66" y2="68" stroke="#666" stroke-width="1.2"/>
+          <path d="M22 66 C20 54 26 38 36 30" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M78 66 C80 54 74 38 64 30" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <h1 class="statement-title">CANDIDATE STATEMENTS</h1>
+        <h2 class="statement-subtitle">MADHAV INSTITUTE OF TECHNOLOGY AND SCIENCE GWALIOR</h2>
+        <p class="statement-year">STUDENT SENATE &amp; GOVERNING ELECTIONS 2026</p>
+        <p class="muted" style="margin-top:6px; font-size:13px;">Live vote tallies are sorted automatically &bull; The candidate with the highest votes tops the list.</p>
+      </div>
+
+      <!-- Ranked Candidate Statements & Results Container -->
+      <div id="results">Loading live results dashboard…</div>
+    </div>
+
+    <!-- Commutative Scoring Audit Panel -->
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;">Commutative Scoring System</h2>
+        <span class="badge green">&check; Order-Independent Verified</span>
+      </div>
+      <p class="muted" style="margin-top:8px;">Every ballot cast adds an invariant score weight (1 vote = 100 points). Under the commutative property (A + B = B + A), votes are accumulated without arrival-order bias, guaranteeing mathematical fairness and complete auditability.</p>
+      <div class="formula-box">Cumulative Score Formula: S_i = &sum; (v_i &times; 100) &bull; Commutative &amp; Associative Aggregation</div>
+      <div id="scoringSystemTable">Calculating score table…</div>
+    </div>
+
+    <div style="text-align:center; margin:30px 0; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <a href="voting.html" class="button" style="background:#10b981;">Cast Another Vote</a>
+      <a href="nomination.html" class="button secondary">Nomination Form</a>
+      <a href="profile.html" class="button secondary">Candidate Profiles</a>
+      <a href="candidates.html" class="button secondary">Candidates List</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Student Board Elections &bull; Live Result Dashboard
+  </footer>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
+

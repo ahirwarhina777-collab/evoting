@@ -1,14 +1,51 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Register | E-VoteSystem</title><link rel="stylesheet" href="style.css"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Madhav Institute of Technology and Science Gwalior</title>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
 <body>
-<header class="navbar"><a class="brand" href="index.html">E-Vote<span>System</span></a><nav><a href="index.html">Home</a><a href="login.html">Login</a></nav></header>
-<main class="form-wrap"><form class="form-card" id="registerForm">
-  <p class="eyebrow">JOIN THE DEMO</p><h1>Create account</h1><p class="muted">Use fictional details for the expo demonstration.</p>
-  <label>Full name</label><input id="name" type="text" placeholder="Your name" required>
-  <label>Email</label><input id="email" type="email" placeholder="you@example.com" required>
-  <label>Password</label><input id="password" type="password" minlength="6" placeholder="At least 6 characters" required>
-  <button class="button full" type="submit">Create account</button><p id="message" class="message"></p>
-  <p class="muted center">Already registered ? <a href="login.html">Sign in</a></p>
-</form></main>
-<script src="app.js?v=3"></script></body></html>
+  <div class="college-header-banner">
+    <img src="mits-header.png?v=2" alt="Madhav Institute of Technology & Science, Gwalior (M.P.), India" class="college-header-img">
+  </div>
+  <header class="navbar">
+    <a class="brand" href="index.html">E-Vote<span>System</span> <span class="badge" style="margin-left:8px; font-size:10px; background:#e0e7ff; color:#315efb;">MITS GWALIOR</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="candidates.html">Candidates</a>
+      <a href="profile.html">Profiles</a>
+      <a href="nomination.html">Nomination</a>
+      <a href="voting.html">Vote</a>
+      <a href="results.html">Results</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="login.html" class="nav-button">Login</a>
+    </nav>
+  </header>
+
+  <main class="form-wrap">
+    <form class="form-card" id="registerForm">
+      <p class="eyebrow">MADHAV INSTITUTE OF TECHNOLOGY AND SCIENCE GWALIOR</p>
+      <h1>Create account</h1>
+      <p class="muted">Register with your name and MITS Gwalior email address.</p>
+      <label>Full name</label>
+      <input id="name" type="text" placeholder="Your name" required>
+      <label>Email</label>
+      <input id="email" type="email" placeholder="you@mitsgwalior.in" required>
+      <label>Password</label>
+      <input id="password" type="password" minlength="6" placeholder="At least 6 characters" required>
+      <button class="button full" type="submit">Create account</button>
+      <p id="message" class="message"></p>
+      <p class="muted center">Already registered? <a href="login.html">Sign in</a></p>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Secure Authentication Portal
+  </footer>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
+

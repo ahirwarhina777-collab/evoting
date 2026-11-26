@@ -1,19 +1,980 @@
-:root{--navy:#101c3a;--blue:#315efb;--cyan:#20b8c9;--ink:#17233d;--muted:#71809b;--bg:#f4f7fc;--white:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.navbar{height:76px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e8edf5}
-.brand{font-size:22px;font-weight:800;color:var(--navy);text-decoration:none}.brand span,h1 span{color:var(--blue)}
-nav{display:flex;gap:28px;align-items:center}nav a,.link-button{color:#53617b;text-decoration:none;font-weight:600;background:none;border:0;font-size:15px;cursor:pointer}
-.nav-button,.button{display:inline-block;background:var(--blue);color:#fff!important;text-decoration:none;border:0;border-radius:10px;padding:13px 22px;font-weight:700;cursor:pointer}
-.hero{min-height:calc(100vh - 130px);padding:90px 10%;display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:center;background:radial-gradient(circle at 80% 20%,#e0e9ff,transparent 34%)}
-.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:64px;line-height:1.06;margin:18px 0}.lead{font-size:18px;color:var(--muted);line-height:1.7;max-width:550px}
-.actions{display:flex;gap:14px;margin-top:30px}.secondary{background:#e8edff;color:var(--blue)!important}.notice{font-size:12px;color:#8a96aa;margin-top:28px}
-.hero-card,.panel,.form-card{background:#fff;border:1px solid #e7ecf4;border-radius:20px;padding:30px;box-shadow:0 18px 50px #1c32600d}
-.card-icon,.avatar{width:54px;height:54px;border-radius:16px;background:#e9efff;color:var(--blue);display:grid;place-items:center;font-size:24px;font-weight:800}
-.hero-card h2{margin-bottom:8px}.hero-card p,.muted{color:var(--muted);line-height:1.6}.feature{padding:15px 0;border-top:1px solid #edf0f5;font-weight:650}.feature span{color:var(--blue);margin-right:14px}
-footer{text-align:center;padding:22px;color:#8994a8;font-size:13px}.form-wrap{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:40px 18px}.form-card{width:min(100%,440px);padding:38px}.form-card h1,.page h1{font-size:36px;margin:10px 0}
-label{display:block;font-weight:650;font-size:14px;margin:18px 0 8px}input:not([type=radio]){width:100%;padding:14px;border:1px solid #dce3ef;border-radius:9px;font:inherit;outline-color:var(--blue)}
-.full{width:100%;margin-top:22px;text-align:center}.center{text-align:center}.message{font-size:14px;color:#b42318;min-height:20px}
-.page{max-width:1000px;margin:65px auto;padding:0 22px}.panel{margin:22px 0}.candidate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.candidate{background:#fff;border:1px solid #e4eaf3;border-radius:16px;padding:22px;cursor:pointer}.candidate input{margin-right:8px}.candidate h2{font-size:18px}.candidate-grid .full{grid-column:1/-1}
-.result-row{padding:14px 0;border-bottom:1px solid #edf0f5}.bar{height:9px;background:#e9eef8;border-radius:10px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding:55px 7%}.hero h1{font-size:48px}.navbar{padding:0 5%}nav{gap:12px}.candidate-grid{grid-template-columns:1fr}.page{margin:40px auto}}
+:root {
+  --navy: #101c3a;
+  --blue: #315efb;
+  --blue-hover: #2148d9;
+  --blue-light: #e8edff;
+  --cyan: #20b8c9;
+  --ink: #17233d;
+  --muted: #71809b;
+  --bg: #f4f7fc;
+  --white: #fff;
+  --border: #e2e8f0;
+  --green: #10b981;
+  --green-hover: #059669;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   TOP COLLEGE HEADER BANNER (MITS GWALIOR)
+   Full-width edge-to-edge header without wasted side spacing
+   ========================================================= */
+.college-header-banner {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 2px solid #0d9488;
+  display: block;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+.college-header-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .college-header-banner {
+    padding: 0;
+  }
+}
+
+/* =========================================================
+   1. NAVBAR & RESPONSIVE NAVIGATION
+   ========================================================= */
+.navbar {
+  min-height: 64px;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf5;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.brand span, h1 span {
+  color: var(--blue);
+}
+
+/* Nav toggle button for mobile screens */
+.nav-toggle {
+  display: none;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 18px;
+  color: var(--navy);
+  cursor: pointer;
+  line-height: 1;
+}
+.nav-toggle:active {
+  background: #e2e8f0;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav a, .link-button {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all .15s ease;
+  white-space: nowrap;
+}
+
+nav a:hover, .link-button:hover {
+  color: var(--blue);
+  background: var(--blue-light);
+}
+
+.nav-button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue);
+  color: #ffffff !important;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-button:hover, .button:hover {
+  background: var(--blue-hover);
+}
+.button:active, .nav-button:active {
+  transform: scale(0.98);
+}
+.secondary {
+  background: var(--blue-light) !important;
+  color: var(--blue) !important;
+}
+.secondary:hover {
+  background: #dbe4ff !important;
+}
+
+/* =========================================================
+   2. HERO SECTION
+   ========================================================= */
+.hero {
+  min-height: calc(100vh - 100px);
+  padding: 50px 8%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 6%;
+  align-items: center;
+  background: radial-gradient(circle at 85% 15%, #e0e9ff, transparent 38%);
+}
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(32px, 5.5vw, 56px);
+  line-height: 1.1;
+  margin: 14px 0;
+  letter-spacing: -0.5px;
+}
+.lead {
+  font-size: clamp(15px, 2vw, 17px);
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 540px;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.notice {
+  font-size: 12px;
+  color: #8a96aa;
+  margin-top: 20px;
+}
+
+.hero-card, .panel, .form-card {
+  background: #ffffff;
+  border: 1px solid #e7ecf4;
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 4vw, 32px);
+  box-shadow: 0 12px 40px rgba(28, 50, 96, 0.05);
+}
+.card-icon, .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #e9efff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+.hero-card h2 {
+  margin: 12px 0 6px;
+  font-size: clamp(18px, 3vw, 22px);
+}
+.hero-card p, .muted {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 14px;
+}
+.feature {
+  padding: 12px 0;
+  border-top: 1px solid #edf0f5;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.feature span {
+  color: var(--blue);
+  margin-right: 10px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   3. GENERAL LAYOUT, FORMS & BUTTONS
+   ========================================================= */
+.page {
+  max-width: 980px;
+  margin: 36px auto;
+  padding: 0 16px;
+}
+.panel {
+  margin: 20px 0;
+}
+.form-wrap {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 32px 14px;
+}
+.form-card {
+  width: min(100%, 450px);
+  padding: clamp(22px, 5vw, 36px);
+}
+.form-card h1, .page h1 {
+  font-size: clamp(24px, 4.5vw, 34px);
+  margin: 8px 0;
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  font-size: 13.5px;
+  margin: 16px 0 6px;
+  color: var(--ink);
+}
+input:not([type=radio]):not([type=checkbox]), select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ef;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 15px;
+  outline-color: var(--blue);
+  background: #ffffff;
+  color: inherit;
+  transition: border-color .15s ease;
+}
+input:not([type=radio]):not([type=checkbox]):focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+}
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: block;
+}
+.full {
+  width: 100%;
+  margin-top: 18px;
+  text-align: center;
+}
+.center {
+  text-align: center;
+}
+.message {
+  font-size: 13.5px;
+  color: #b42318;
+  min-height: 20px;
+  line-height: 1.4;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 20px;
+  background: #e8f0fe;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.badge.gold {
+  background: #fef3c7;
+  color: #b45309;
+}
+.badge.green {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.bar {
+  height: 8px;
+  background: #e9eef8;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+}
+
+/* Responsive tables */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 12px;
+}
+
+.scoring-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 520px;
+}
+.scoring-table th, .scoring-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f5;
+}
+.scoring-table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  background: #f8fafc;
+}
+.formula-box {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #334155;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+/* =========================================================
+   4. NOMINATION CARD & FORM
+   ========================================================= */
+.nomination-card {
+  background: #ffffff;
+  border: 1px solid #e7ecf4;
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 4vw, 36px);
+  box-shadow: 0 14px 45px rgba(28, 50, 96, 0.05);
+  max-width: 620px;
+  margin: 24px auto;
+}
+.nomination-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 14px;
+  border-bottom: 1px solid #edf0f5;
+  padding-bottom: 16px;
+}
+.human-verify-card {
+  border: 1px solid #dce3ef;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fbfcfe;
+  margin-top: 8px;
+}
+.human-verify-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  margin: 0;
+}
+.human-verify-label input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   5. OFFICIAL CANDIDATES LIST SHEET (BITS PILANI)
+   ========================================================= */
+.official-sheet {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+  max-width: 860px;
+  margin: 24px auto;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.official-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: clamp(24px, 5vw, 36px);
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-align: center;
+  margin: 24px 0 16px;
+  color: #111;
+  text-transform: uppercase;
+}
+.candidate-table-wrap {
+  padding: 0 16px 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.candidate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14.5px;
+  color: #111;
+  min-width: 580px;
+}
+.candidate-table th, .candidate-table td {
+  border: 1px solid #222;
+  padding: 8px 10px;
+  text-align: center;
+}
+.candidate-table th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .5px;
+  background: #fff;
+}
+.candidate-table td.name-cell {
+  font-weight: 600;
+}
+.commission-banner {
+  background: #8a0303;
+  color: #fff;
+  text-align: center;
+  padding: 22px 14px 16px;
+  position: relative;
+  margin-top: 18px;
+}
+.commission-seal {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: -55px auto 8px;
+  display: block;
+  background: #fff;
+  padding: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.commission-text {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: clamp(13px, 3.5vw, 16px);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* =========================================================
+   6. CANDIDATE STATEMENTS & LIVE RESULTS DASHBOARD
+   ========================================================= */
+.statement-sheet {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+  max-width: 860px;
+  margin: 24px auto;
+  padding: clamp(18px, 4vw, 32px);
+  border-radius: 6px;
+}
+.crest-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.crest-img {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 10px;
+  display: block;
+}
+.statement-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: clamp(20px, 4.5vw, 26px);
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #111;
+}
+.statement-subtitle {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: clamp(15px, 3.5vw, 19px);
+  font-weight: 700;
+  margin: 0 0 2px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #222;
+}
+.statement-year {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: clamp(15px, 3.5vw, 18px);
+  font-weight: 700;
+  margin: 0;
+  color: #222;
+}
+.candidate-statement-card {
+  border: 1px solid #888;
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  align-items: start;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.candidate-statement-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.candidate-statement-card.top-winner {
+  border: 2px solid #f59e0b;
+  background: #fffdf8;
+}
+.statement-photo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.statement-avatar {
+  width: 85px;
+  height: 98px;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  object-fit: cover;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 24px;
+  color: #475569;
+}
+.rank-badge {
+  display: inline-block;
+  padding: 3px 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  width: 100%;
+  text-align: center;
+}
+.rank-badge.rank-1 {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+.rank-badge.rank-2 {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #94a3b8;
+}
+.rank-badge.rank-3 {
+  background: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #ea580c;
+}
+.statement-content h2 {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  color: #111;
+  font-family: 'Times New Roman', Times, serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.statement-body {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #222;
+  margin: 0;
+}
+
+/* =========================================================
+   7. STANDALONE CANDIDATE PROFILE SHEET
+   ========================================================= */
+.profile-sheet {
+  background: #ffffff;
+  max-width: 780px;
+  margin: 24px auto;
+  padding: clamp(22px, 5vw, 44px);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+.profile-header-red {
+  color: #c92a2a;
+  font-size: clamp(17px, 4vw, 21px);
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 20px;
+  line-height: 1.35;
+}
+.profile-photo-container {
+  width: 170px;
+  height: 200px;
+  margin: 0 auto 18px;
+  border: 2px solid #111;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.profile-name-header {
+  font-size: clamp(15px, 3.5vw, 17px);
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 20px;
+  color: #111;
+}
+.profile-paragraphs {
+  font-size: clamp(14px, 3vw, 15px);
+  line-height: 1.7;
+  color: #222;
+  margin-bottom: 16px;
+  text-align: justify;
+}
+.profile-switcher {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* =========================================================
+   8. VALEDICTORIAN BALLOT & RATING SCALES
+   ========================================================= */
+.valedictorian-sheet {
+  background: #ffffff;
+  border: 1px solid #e7ecf4;
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 4vw, 38px);
+  box-shadow: 0 12px 40px rgba(28, 50, 96, 0.05);
+  max-width: 680px;
+  margin: 24px auto;
+}
+.val-title {
+  font-size: clamp(20px, 4.5vw, 26px);
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+.val-subtitle {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0 0 24px;
+}
+.radio-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #222;
+  cursor: pointer;
+  font-weight: 450;
+  padding: 4px 0;
+}
+.radio-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 1 to 5 Scalable Responsive Rating Buttons */
+.scale-wrapper {
+  margin: 8px 0 20px;
+}
+.scale-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 380px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.scale-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.scale-btn input[type="radio"] {
+  display: none;
+}
+.scale-circle {
+  width: clamp(34px, 8.5vw, 42px);
+  height: clamp(34px, 8.5vw, 42px);
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(13px, 3.2vw, 15px);
+  font-weight: 600;
+  color: #334155;
+  background: #fff;
+  transition: all .15s ease;
+  user-select: none;
+}
+.scale-btn input[type="radio"]:checked + .scale-circle {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+.scale-label {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn-green-submit {
+  background: var(--green);
+  color: #fff !important;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+.btn-green-submit:hover {
+  background: var(--green-hover);
+}
+.btn-green-submit:active {
+  transform: scale(0.98);
+}
+
+footer {
+  text-align: center;
+  padding: 24px 16px;
+  color: #8994a8;
+  font-size: 12.5px;
+  border-top: 1px solid #edf0f5;
+  margin-top: 40px;
+}
+
+/* =========================================================
+   9. MEDIA QUERIES FOR EVERY SCREEN SIZE
+   ========================================================= */
+
+/* Tablets & Small Laptops (768px to 1024px) */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 6%;
+    text-align: left;
+  }
+}
+
+/* Mobile Screens (Under 768px) */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 4%;
+    flex-wrap: wrap;
+  }
+  .nav-toggle {
+    display: block;
+  }
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 0 6px;
+    border-top: 1px solid #edf0f5;
+    margin-top: 8px;
+    gap: 4px;
+  }
+  nav.active {
+    display: flex;
+  }
+  nav a, .link-button {
+    padding: 10px 12px;
+    font-size: 14.5px;
+    border-radius: 6px;
+    background: #f8fafc;
+  }
+  #navAuthSlot {
+    margin-top: 6px;
+    display: flex;
+    justify-content: stretch;
+  }
+  #navAuthSlot a, #navAuthSlot button {
+    width: 100%;
+    text-align: center;
+    padding: 10px !important;
+  }
+  .hero {
+    padding: 30px 4%;
+    min-height: auto;
+  }
+  .actions {
+    flex-direction: column;
+  }
+  .actions a {
+    width: 100%;
+    text-align: center;
+  }
+  .row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .candidate-statement-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 12px;
+  }
+  .statement-photo-box {
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+  .statement-avatar {
+    width: 70px;
+    height: 80px;
+  }
+  .statement-content h2 {
+    justify-content: center;
+  }
+  .profile-paragraphs {
+    text-align: left;
+  }
+  .profile-switcher {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .profile-switcher select {
+    width: 100%;
+    max-width: 100% !important;
+  }
+}
+
+/* Small Smartphone Screens (Under 420px) */
+@media (max-width: 420px) {
+  .navbar {
+    padding: 8px 3%;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .page {
+    padding: 0 10px;
+    margin: 20px auto;
+  }
+  .nomination-card, .valedictorian-sheet, .profile-sheet, .statement-sheet, .hero-card, .panel, .form-card {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+  .scale-circle {
+    width: 33px;
+    height: 33px;
+    font-size: 13px;
+  }
+  .btn-green-submit, .button {
+    width: 100%;
+    padding: 12px 16px;
+  }
+  .candidate-table th, .candidate-table td {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .official-title {
+    font-size: 22px;
+    margin: 16px 0 10px;
+  }
+}
+
+/* Large / Ultrawide Screens (1440px and above) */
+@media (min-width: 1440px) {
+  .page {
+    max-width: 1100px;
+  }
+  .hero {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+}

@@ -1,8 +1,117 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard | E-VoteSystem</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="navbar"><a class="brand" href="index.html">E-Vote<span>System</span></a><nav><a href="results.html">Results</a><button class="link-button" id="logout">Logout</button></nav></header>
-<main class="page"><p class="eyebrow">VOTER AREA</p><h1>Welcome, <span id="welcomeName">Voter</span></h1><p class="lead">Your demo election is ready.</p>
-<div class="panel"><h2>Campus Representative Election</h2><p class="muted">Choose one candidate. Your demo account can submit only one vote.</p><a class="button" href="voting.html">View candidates</a></div>
-<div class="panel"><h2>Election results </h2><p class="muted">See the current demonstration tally.</p><a class="button secondary" href="results.html">View results</a></div></main>
-<script src="app.js?v=3"></script></body></html>
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Madhav Institute of Technology and Science Gwalior</title>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <div class="college-header-banner">
+    <img src="mits-header.png?v=2" alt="Madhav Institute of Technology & Science, Gwalior (M.P.), India" class="college-header-img">
+  </div>
+  <header class="navbar">
+    <a class="brand" href="index.html">E-Vote<span>System</span> <span class="badge" style="margin-left:8px; font-size:10px; background:#e0e7ff; color:#315efb;">MITS GWALIOR</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="candidates.html">Candidates</a>
+      <a href="profile.html">Profiles</a>
+      <a href="nomination.html">Nomination</a>
+      <a href="voting.html">Vote</a>
+      <a href="results.html">Results</a>
+      <a href="dashboard.html" class="nav-button">Dashboard</a>
+      <span id="navAuthSlot"><button class="link-button" id="logout">Logout</button></span>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <div>
+        <p class="eyebrow" style="margin:0 0 6px;">MADHAV INSTITUTE OF TECHNOLOGY AND SCIENCE GWALIOR</p>
+        <h1 style="margin:0;">Welcome, <span id="welcomeName">Voter</span></h1>
+        <p class="muted" style="margin:6px 0 0;">Official Student Representative &amp; Governance Portal of MITS Gwalior.</p>
+      </div>
+      <div>
+        <a href="voting.html" class="button" style="background:#10b981; padding:12px 24px;">Cast Your Vote &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Live Election Summary Statistics -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:28px;">
+      <div class="panel" style="margin:0; padding:20px; text-align:center;">
+        <span class="muted" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Total Votes Cast</span>
+        <h2 id="statTotalVotes" style="font-size:36px; margin:8px 0 4px; color:#315efb;">0</h2>
+        <span class="badge green">&check; Commutative Verified</span>
+      </div>
+
+      <div class="panel" style="margin:0; padding:20px; text-align:center;">
+        <span class="muted" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Current Leader</span>
+        <h2 id="statLeader" style="font-size:22px; margin:14px 0 8px; color:#111; word-break:break-word;">Loading...</h2>
+        <span class="badge gold">&#127942; #1 Standing</span>
+      </div>
+
+      <div class="panel" style="margin:0; padding:20px; text-align:center;">
+        <span class="muted" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Total Nominations</span>
+        <h2 id="statTotalNominations" style="font-size:36px; margin:8px 0 4px; color:#7c3aed;">0</h2>
+        <span class="badge">Submitted Forms</span>
+      </div>
+    </div>
+
+    <!-- Core Election Modules -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+      <div class="panel" style="margin:0;">
+        <h2>Official List of Candidates</h2>
+        <p class="muted">Official candidate register issued by the Election Commission with posts, ID numbers, and direct actions.</p>
+        <a class="button secondary" href="candidates.html">View Candidate Registry &rarr;</a>
+      </div>
+
+      <div class="panel" style="margin:0;">
+        <h2>Candidate Profile Statements</h2>
+        <p class="muted">Review standalone candidate profiles, vision statements, and manifestos running for Governing Board seats.</p>
+        <a class="button secondary" href="profile.html">View Standalone Profiles &rarr;</a>
+      </div>
+
+      <div class="panel" style="margin:0;">
+        <h2>Student Representative Nomination</h2>
+        <p class="muted">Submit official candidate nominations for Representative and Vice Representative with human verification.</p>
+        <a class="button secondary" href="nomination.html">Open Nomination Form &rarr;</a>
+      </div>
+
+      <div class="panel" style="margin:0;">
+        <h2>Valedictorian &amp; Leader Ballot</h2>
+        <p class="muted">Cast your official ballot with 1 to 5 rating scales for leadership, academics, and community involvement.</p>
+        <a class="button" href="voting.html" style="background:#10b981;">Proceed to Vote &rarr;</a>
+      </div>
+
+      <div class="panel" style="margin:0;">
+        <h2>Result Showcase &amp; Scoring</h2>
+        <p class="muted">Real-time vote tallies with top-winner ranking and mathematical Commutative Scoring System audit table.</p>
+        <a class="button secondary" href="results.html">View Result Showcase &rarr;</a>
+      </div>
+
+      <div class="panel" style="margin:0;">
+        <h2>Election Creation &amp; Setup</h2>
+        <p class="muted">Set up a new campus election, configure offices, or update ballot candidate rosters.</p>
+        <button class="button secondary" id="toggleElectionBtn" style="margin-top:6px;">Open Election Creator</button>
+        <form id="electionForm" style="margin-top:16px; display:none; border-top:1px solid #edf0f5; padding-top:14px;">
+          <label>Election Title</label>
+          <input id="electionTitle" type="text" placeholder="e.g. MITS Gwalior Student Council Election" required>
+          <label>Description</label>
+          <input id="electionDesc" type="text" placeholder="Brief election description for MITS Gwalior">
+          <label>Candidates (comma-separated)</label>
+          <input id="electionCandidates" type="text" placeholder="Alexandra Smith, Brian Lee, Carla Martinez" required>
+          <button class="button" type="submit" style="margin-top:14px;">Deploy Election</button>
+          <p id="electionMsg" class="message" style="margin-top:8px;"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Student Election Command Center
+  </footer>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
 

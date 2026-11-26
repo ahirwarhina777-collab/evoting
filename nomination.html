@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Representative Nomination Form | Madhav Institute of Technology and Science Gwalior</title>
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <div class="college-header-banner">
+    <img src="mits-header.png?v=2" alt="Madhav Institute of Technology & Science, Gwalior (M.P.), India" class="college-header-img">
+  </div>
+  <header class="navbar">
+    <a class="brand" href="index.html">E-Vote<span>System</span> <span class="badge" style="margin-left:8px; font-size:10px; background:#e0e7ff; color:#315efb;">MITS GWALIOR</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="candidates.html">Candidates</a>
+      <a href="profile.html">Profiles</a>
+      <a href="nomination.html" class="nav-button">Nomination</a>
+      <a href="voting.html">Vote</a>
+      <a href="results.html">Results</a>
+      <a href="dashboard.html">Dashboard</a>
+      <span id="navAuthSlot"><a href="login.html" class="nav-button">Login</a></span>
+    </nav>
+  </header>
+
+  <main class="page" style="margin-top:40px;">
+    <div class="nomination-card">
+      <div class="nomination-header">
+        <div>
+          <p class="eyebrow" style="margin:0 0 4px;">MADHAV INSTITUTE OF TECHNOLOGY AND SCIENCE GWALIOR</p>
+          <h1 style="font-size:24px; line-height:1.25; margin:0; color:var(--navy);">
+            Student Representative<br>Nomination Form
+          </h1>
+        </div>
+        <svg width="84" height="84" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="52" y="10" width="38" height="28" rx="8" fill="#5865F2"/>
+          <path d="M56 38L52 46L66 38H56Z" fill="#5865F2"/>
+          <rect x="59" y="17" width="24" height="4" rx="2" fill="#FFFFFF"/>
+          <rect x="59" y="25" width="16" height="4" rx="2" fill="#FFFFFF"/>
+          <rect x="18" y="74" width="46" height="24" rx="6" fill="#3B4252"/>
+          <path d="M26 74L35 84L42 74" stroke="#D8DEE9" stroke-width="2"/>
+          <rect x="36" y="82" width="6" height="16" fill="#E74C3C"/>
+          <rect x="25" y="42" width="28" height="28" rx="10" fill="#F8C291"/>
+          <rect x="30" y="52" width="4" height="4" rx="1" fill="#2C3E50"/>
+          <rect x="44" y="52" width="4" height="4" rx="1" fill="#2C3E50"/>
+          <path d="M35 62Q39 65 43 62" stroke="#2C3E50" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 46C22 36 30 36 39 36C48 36 56 36 56 46C56 50 54 52 54 52C54 52 50 44 39 44C28 44 24 52 24 52C24 52 22 50 22 46Z" fill="#2C3E50"/>
+          <path d="M8 28L39 16L70 28L39 38L8 28Z" fill="#2C3E50"/>
+          <rect x="23" y="29" width="32" height="10" rx="3" fill="#34495E"/>
+          <circle cx="39" cy="27" r="3" fill="#F1C40F"/>
+          <path d="M39 27L12 36" stroke="#F1C40F" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="12" cy="37" r="2.5" fill="#F1C40F"/>
+          <rect x="54" y="66" width="42" height="14" rx="4" fill="#F39C12"/>
+          <rect x="58" y="80" width="34" height="18" fill="#D35400"/>
+        </svg>
+      </div>
+
+      <form id="nominationForm">
+        <!-- Your Name -->
+        <label>Your Name</label>
+        <div class="row-2">
+          <div>
+            <input id="nomFirstName" type="text" placeholder="First Name" required>
+            <span class="field-hint">First Name</span>
+          </div>
+          <div>
+            <input id="nomLastName" type="text" placeholder="Last Name" required>
+            <span class="field-hint">Last Name</span>
+          </div>
+        </div>
+
+        <!-- Student ID -->
+        <label>Student ID</label>
+        <input id="nomStudentId" type="text" placeholder="ex: 23" required>
+
+        <!-- Class -->
+        <label>Class</label>
+        <input id="nomClass" type="text" placeholder="e.g. CSE-A 3rd Year" required>
+
+        <!-- School Email Address -->
+        <label>School Email Address</label>
+        <input id="nomEmail" type="email" placeholder="student@mitsgwalior.in" required>
+        <span class="field-hint">example@mitsgwalior.in</span>
+
+        <!-- Contact Number -->
+        <label>Contact Number</label>
+        <input id="nomPhone" type="tel" placeholder="(000) 000-0000" required>
+        <span class="field-hint">Please enter a valid phone number.</span>
+
+        <!-- Student Representative Choice -->
+        <label>Vote for the name you want him/her to be the student representative.</label>
+        <select id="nomRepresentative" required>
+          <option value="" disabled selected>Please Select</option>
+          <option value="C. J. Miller">C. J. Miller (Governing Board - MITS Gwalior)</option>
+          <option value="Haris Khan">Haris Khan (Student Council - Final Year)</option>
+          <option value="Maddison McKenzie">Maddison McKenzie (Student Council - 3rd Year)</option>
+          <option value="Hinekura Pauro">Hinekura Pauro (Student Representative - 2nd Year)</option>
+          <option value="Harsh Shukla">Harsh Shukla (President - MITS Gwalior)</option>
+          <option value="Harsh Lamba">Harsh Lamba (General Secretary - MITS Gwalior)</option>
+          <option value="Aman Manish Garg">Aman Manish Garg (Batch Representative - MITS Gwalior)</option>
+          <option value="Alexandra Smith">Alexandra Smith (Valedictorian Nominee)</option>
+          <option value="Brian Lee">Brian Lee (Valedictorian Nominee)</option>
+          <option value="Carla Martinez">Carla Martinez (Valedictorian Nominee)</option>
+          <option value="David Kim">David Kim (Valedictorian Nominee)</option>
+          <option value="Aarav Sharma">Aarav Sharma (Campus Representative - CSE)</option>
+          <option value="Meera Patel">Meera Patel (Campus Representative - IT)</option>
+          <option value="Kabir Verma">Kabir Verma (Campus Representative - ECE)</option>
+        </select>
+
+        <!-- Vice Representative Choice -->
+        <label>Vote for the student vice representative.</label>
+        <select id="nomViceRepresentative" required>
+          <option value="" disabled selected>Please Select</option>
+          <option value="Haris Khan">Haris Khan (Student Council - Final Year)</option>
+          <option value="Maddison McKenzie">Maddison McKenzie (Student Council - 3rd Year)</option>
+          <option value="Hinekura Pauro">Hinekura Pauro (Student Representative - 2nd Year)</option>
+          <option value="C. J. Miller">C. J. Miller (Governing Board - MITS Gwalior)</option>
+          <option value="Harsh Shukla">Harsh Shukla (President - MITS Gwalior)</option>
+          <option value="Harsh Lamba">Harsh Lamba (General Secretary - MITS Gwalior)</option>
+          <option value="Aman Manish Garg">Aman Manish Garg (Batch Representative - MITS Gwalior)</option>
+          <option value="Alexandra Smith">Alexandra Smith (Valedictorian Nominee)</option>
+          <option value="Brian Lee">Brian Lee (Valedictorian Nominee)</option>
+          <option value="Carla Martinez">Carla Martinez (Valedictorian Nominee)</option>
+          <option value="David Kim">David Kim (Valedictorian Nominee)</option>
+          <option value="Aarav Sharma">Aarav Sharma (Campus Representative - CSE)</option>
+          <option value="Meera Patel">Meera Patel (Campus Representative - IT)</option>
+          <option value="Kabir Verma">Kabir Verma (Campus Representative - ECE)</option>
+        </select>
+
+        <!-- Reason for Nomination -->
+        <label>Give a reason for your nomination.</label>
+        <textarea id="nomReason" placeholder="Type here..." rows="4" required></textarea>
+
+        <!-- Human Verification -->
+        <label style="margin-top:24px;">Please verify that you are human.</label>
+        <div class="human-verify-card">
+          <label class="human-verify-label">
+            <input id="nomHumanCheck" type="checkbox" required>
+            <span>I am human</span>
+          </label>
+          <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#64748b; font-weight:600;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="#0ea5e9" stroke-width="2"/>
+              <path d="M12 6V12L16 14" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Security<br>Verified</span>
+          </div>
+        </div>
+
+        <button class="button full" type="submit" style="margin-top:28px;">Submit Nomination</button>
+        <p id="nominationMessage" class="message" style="margin-top:14px; text-align:center;"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Student Representative Nomination Portal
+  </footer>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
+

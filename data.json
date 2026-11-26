@@ -1,9 +1,68 @@
 {
-  "users": [],
+  "election": {
+    "title": "Madhav Institute of Technology and Science Gwalior - Campus Election",
+    "description": "Official Student Representative & Leadership Election at Madhav Institute of Technology and Science Gwalior."
+  },
+  "users": [
+    {
+      "name": "somraj lodhi",
+      "email": "iitainsomraj701@gmail.com",
+      "password": "asdfgh"
+    }
+  ],
   "votes": {
+    "Alexandra Smith": 1,
+    "Brian Lee": 0,
+    "Carla Martinez": 0,
+    "David Kim": 0,
+    "C. J. Miller": 0,
+    "Haris Khan": 0,
+    "Maddison McKenzie": 0,
+    "Hinekura Pauro": 0,
+    "Harsh Shukla": 0,
+    "Harsh Lamba": 0,
+    "Aman Manish Garg": 0,
+    "Pranav Shanmukh Yellayi": 0,
+    "Manasvi Singh": 0,
+    "Shreekar Puranik": 0,
+    "Yash Anil Saboo": 1,
+    "Gaurav Mishra": 0,
+    "Desetti Saatvic": 0,
+    "Suraj Phalod": 0,
+    "Aarsh Khare": 0,
+    "Naman Gupta": 0,
     "Aarav Sharma": 0,
     "Meera Patel": 0,
     "Kabir Verma": 0
   },
-  "votedUsers": []
+  "votedUsers": [
+    "nominee.voter@mitsgwalior.in",
+    "iitainsomraj701@gmail.com"
+  ],
+  "nominations": [
+    {
+      "id": "nom_1795681345962",
+      "voterName": "Priya Verma",
+      "studentId": "2020B3PS0101P",
+      "studentClass": "3rd Year",
+      "schoolEmail": "priya@mitsgwalior.in",
+      "contactNumber": "9876543210",
+      "representative": "Harsh Shukla",
+      "viceRepresentative": "Haris Khan",
+      "reason": "Outstanding leadership",
+      "submittedAt": "2026-11-26T08:22:25.962Z"
+    },
+    {
+      "id": "nom_1795707351564",
+      "voterName": "Test Student",
+      "studentId": "99",
+      "studentClass": "CSE 3rd Year",
+      "schoolEmail": "test.student@mitsgwalior.in",
+      "contactNumber": "9876543210",
+      "representative": "Harsh Shukla",
+      "viceRepresentative": "C. J. Miller",
+      "reason": "Strong leadership and dedication.",
+      "submittedAt": "2026-11-26T21:05:51.564597"
+    }
+  ]
 }
