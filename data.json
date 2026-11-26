@@ -8,6 +8,22 @@
       "name": "somraj lodhi",
       "email": "iitainsomraj701@gmail.com",
       "password": "asdfgh"
+    },
+    {
+      "name": "Aman Verma",
+      "email": "0901cs221045@mitsgwalior.in",
+      "password": "mits@1045",
+      "idVerified": true,
+      "studentId": "0901CS221045",
+      "department": "Computer Science & Engineering"
+    },
+    {
+      "name": "Priya Sharma",
+      "email": "0901it221088@mitsgwalior.in",
+      "password": "password123",
+      "idVerified": true,
+      "studentId": "0901IT221088",
+      "department": "Information Technology"
     }
   ],
   "votes": {

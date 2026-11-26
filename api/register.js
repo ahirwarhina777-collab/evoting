@@ -20,12 +20,25 @@ module.exports = (req, res) => {
     return res.status(400).json({ error: "An account with this email already exists" });
   }
 
-  const newUser = { name: name.trim(), email: normalizedEmail, password };
+  const newUser = {
+    name: name.trim(),
+    email: normalizedEmail,
+    password,
+    idVerified: Boolean(body.idVerified),
+    studentId: (body.studentId || "").trim(),
+    department: (body.department || "").trim()
+  };
   store.users.push(newUser);
   saveData(store);
 
   return res.status(201).json({
     message: "Registration successful",
-    user: { name: newUser.name, email: newUser.email }
+    user: {
+      name: newUser.name,
+      email: newUser.email,
+      idVerified: newUser.idVerified,
+      studentId: newUser.studentId,
+      department: newUser.department
+    }
   });
 };

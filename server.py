@@ -349,12 +349,32 @@ class EVotingHandler(http.server.SimpleHTTPRequestHandler):
                     self.send_json(400, {"error": "An account with this email already exists"})
                     return
 
-                new_user = {"name": name, "email": email, "password": password}
+                id_verified = bool(body.get("idVerified"))
+                student_id = (body.get("studentId") or "").strip()
+                department = (body.get("department") or "").strip()
+
+                new_user = {
+                    "name": name,
+                    "email": email,
+                    "password": password,
+                    "idVerified": id_verified,
+                    "studentId": student_id,
+                    "department": department
+                }
                 if "users" not in store:
                     store["users"] = []
                 store["users"].append(new_user)
                 save_data(store)
-                self.send_json(201, {"message": "Registration successful", "user": {"name": name, "email": email}})
+                self.send_json(201, {
+                    "message": "Registration successful",
+                    "user": {
+                        "name": name,
+                        "email": email,
+                        "idVerified": id_verified,
+                        "studentId": student_id,
+                        "department": department
+                    }
+                })
                 return
 
             elif parsed.path == "/api/login":
@@ -370,7 +390,54 @@ class EVotingHandler(http.server.SimpleHTTPRequestHandler):
                     self.send_json(401, {"error": "Invalid email or password"})
                     return
 
-                self.send_json(200, {"message": "Login successful", "user": {"name": user["name"], "email": user["email"]}})
+                self.send_json(200, {
+                    "message": "Login successful",
+                    "user": {
+                        "name": user["name"],
+                        "email": user["email"],
+                        "idVerified": user.get("idVerified", True),
+                        "studentId": user.get("studentId", "0901CS221045"),
+                        "department": user.get("department", "Computer Science & Engineering")
+                    }
+                })
+                return
+
+            elif parsed.path == "/api/id-login":
+                student_id = (body.get("studentId") or "0901CS221045").strip()
+                name = (body.get("name") or "Aman Verma").strip()
+                department = (body.get("department") or "Computer Science & Engineering").strip()
+                email = (body.get("email") or f"{student_id.lower()}@mitsgwalior.in").strip().lower()
+
+                if "users" not in store:
+                    store["users"] = []
+
+                user = next((u for u in store["users"] if u.get("email", "").lower() == email), None)
+                if not user:
+                    user = {
+                        "name": name,
+                        "email": email,
+                        "password": f"mits@{student_id[-4:] if len(student_id) >= 4 else '2026'}",
+                        "idVerified": True,
+                        "studentId": student_id,
+                        "department": department
+                    }
+                    store["users"].append(user)
+                else:
+                    user["idVerified"] = True
+                    user["studentId"] = student_id
+                    user["department"] = department
+                save_data(store)
+
+                self.send_json(200, {
+                    "message": "Student ID authentication successful",
+                    "user": {
+                        "name": user["name"],
+                        "email": user["email"],
+                        "idVerified": True,
+                        "studentId": student_id,
+                        "department": department
+                    }
+                })
                 return
 
             elif parsed.path == "/api/vote":

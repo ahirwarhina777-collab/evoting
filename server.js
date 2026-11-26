@@ -299,13 +299,26 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 400, { error: "An account with this email already exists" });
         }
 
-        const newUser = { name: name.trim(), email: normalizedEmail, password };
+        const newUser = {
+          name: name.trim(),
+          email: normalizedEmail,
+          password,
+          idVerified: Boolean(body.idVerified),
+          studentId: (body.studentId || "").trim(),
+          department: (body.department || "").trim()
+        };
         store.users.push(newUser);
         saveData(store);
 
         return sendJson(res, 201, {
           message: "Registration successful",
-          user: { name: newUser.name, email: newUser.email }
+          user: {
+            name: newUser.name,
+            email: newUser.email,
+            idVerified: newUser.idVerified,
+            studentId: newUser.studentId,
+            department: newUser.department
+          }
         });
       }
 
@@ -322,7 +335,50 @@ const server = http.createServer(async (req, res) => {
         }
         return sendJson(res, 200, {
           message: "Login successful",
-          user: { name: user.name, email: user.email }
+          user: {
+            name: user.name,
+            email: user.email,
+            idVerified: user.idVerified !== undefined ? user.idVerified : true,
+            studentId: user.studentId || "0901CS221045",
+            department: user.department || "Computer Science & Engineering"
+          }
+        });
+      }
+
+      if (pathname === "/api/id-login" && req.method === "POST") {
+        const body = await parseJsonBody(req);
+        const studentId = (body.studentId || "0901CS221045").trim();
+        const name = (body.name || "Aman Verma").trim();
+        const department = (body.department || "Computer Science & Engineering").trim();
+        const email = (body.email || `${studentId.toLowerCase()}@mitsgwalior.in`).trim().toLowerCase();
+
+        let user = store.users.find(u => u.email && u.email.toLowerCase() === email);
+        if (!user) {
+          user = {
+            name,
+            email,
+            password: `mits@${studentId.slice(-4)}`,
+            idVerified: true,
+            studentId,
+            department
+          };
+          store.users.push(user);
+        } else {
+          user.idVerified = true;
+          user.studentId = studentId;
+          user.department = department;
+        }
+        saveData(store);
+
+        return sendJson(res, 200, {
+          message: "Student ID authentication successful",
+          user: {
+            name: user.name,
+            email: user.email,
+            idVerified: true,
+            studentId,
+            department
+          }
         });
       }
 

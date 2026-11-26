@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register | Madhav Institute of Technology and Science Gwalior</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <div class="college-header-banner">
@@ -30,6 +30,50 @@
       <p class="eyebrow">MADHAV INSTITUTE OF TECHNOLOGY AND SCIENCE GWALIOR</p>
       <h1>Create account</h1>
       <p class="muted">Register with your name and MITS Gwalior email address.</p>
+
+      <!-- College ID Card Verification Trigger Box -->
+      <div class="id-scanner-trigger-box">
+        <div class="id-scanner-info">
+          <div class="id-scanner-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+              <circle cx="9" cy="10" r="2.5"/>
+              <line x1="15" y1="8" x2="18" y2="8"/>
+              <line x1="15" y1="12" x2="18" y2="12"/>
+              <line x1="6" y1="16" x2="18" y2="16"/>
+            </svg>
+          </div>
+          <div class="id-scanner-text">
+            <strong>Scan College ID Card</strong>
+            <span>Verify student entity &amp; auto-fill details</span>
+          </div>
+        </div>
+        <button type="button" class="button id-scan-trigger-btn" id="openIdScannerBtn">
+          <span class="scan-laser-pulse"></span> Scan College ID
+        </button>
+      </div>
+
+      <!-- Verified Student Banner (Shown after scan completes) -->
+      <div class="verified-student-banner" id="verifiedStudentBanner" style="display:none;">
+        <div class="verified-shield-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="verified-banner-content">
+          <div class="verified-title">
+            <strong>Official MITS Student Verified</strong>
+            <span class="verified-pill">Active Entity</span>
+          </div>
+          <div class="verified-sub" id="verifiedBannerDetails">
+            Aman Verma &bull; Enrollment: 0901CS221045 &bull; B.Tech. CSE
+          </div>
+        </div>
+      </div>
+
+      <div class="form-divider"><span>OR COMPLETE MANUAL REGISTRATION</span></div>
+
       <label>Full name</label>
       <input id="name" type="text" placeholder="Your name" required>
       <label>Email</label>
@@ -45,7 +89,8 @@
   <footer>
     &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Secure Authentication Portal
   </footer>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
+
 

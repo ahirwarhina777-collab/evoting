@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard | Madhav Institute of Technology and Science Gwalior</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <div class="college-header-banner">
@@ -35,6 +35,25 @@
       <div>
         <a href="voting.html" class="button" style="background:#10b981; padding:12px 24px;">Cast Your Vote &rarr;</a>
       </div>
+    </div>
+
+    <!-- Student Entity Verification Card -->
+    <div id="dashboardVerificationPanel" class="id-scanner-trigger-box" style="margin-bottom:24px; padding:16px 20px;">
+      <div class="id-scanner-info">
+        <div class="id-scanner-icon" id="dashVerifyIcon" style="background:#10b981;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="id-scanner-text">
+          <strong id="dashVerifyTitle" style="font-size:15px; color:#065f46;">Student Entity Verified &bull; Official MITS Gwalior</strong>
+          <span id="dashVerifySubtitle" style="font-size:13px; color:#047857;">MITS College ID Card Authenticated &check; &bull; Eligible to vote in all candidate ballots</span>
+        </div>
+      </div>
+      <button type="button" class="button secondary id-scan-trigger-btn" id="openIdScannerDashBtn" style="display:none;">
+        <span class="scan-laser-pulse"></span> Re-Scan College ID
+      </button>
     </div>
 
     <!-- Live Election Summary Statistics -->
@@ -111,7 +130,8 @@
   <footer>
     &copy; 2026 Madhav Institute of Technology and Science Gwalior &bull; Student Election Command Center
   </footer>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
+
 
